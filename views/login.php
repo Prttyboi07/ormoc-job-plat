@@ -1,62 +1,65 @@
+<?php
+// views/login.php
+session_start();
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login - Ormoc Job Matching Platform</title>
-  
-  <link rel="stylesheet" href="/ormoc-job-platform/assets/css/style.css">
-
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
-  <link rel="stylesheet" href="../assets/css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Ormoc Job Matching Platform</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 </head>
-<body data-google-client-id="457247832144-vos0rhcnost6rau41c29iaejba4i9981.apps.googleusercontent.com">
+<body>
 
-  <div class="login-top-logos">
-    <a href="https://apps.evsu.edu.ph/" target="_blank" rel="noopener noreferrer" class="evsu-top-left-link" aria-label="Open EVSU App">
-      <img src="/ormoc-job-platform/assets/EVSU_Official_Logo.png" alt="EVSU Logo" class="evsu-logo" />
-    </a>
-    <a href="/ormoc-job-platform/" target="_blank" rel="noopener noreferrer" class="evsu-top-left-link" aria-label="Open Ormoc Job Seeker">
-      <img src="/ormoc-job-platform/assets/ormocjobseeek.png" alt="Ormoc Job Seeker Logo" class="evsu-logo evsu-logo--secondary" />
-    </a>
-  </div>
+    <div class="login-container" style="max-width: 400px; margin: 50px auto; padding: 20px; background: #fff; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border-top: 5px solid red;">
+        
+        <div style="text-align: center; margin-bottom: 20px;">
+            <img src="../assets/EVSU_Official_Logo.png" alt="EVSU Logo" style="height: 60px; margin: 5px;">
+            <img src="../assets/ormocjobseeek.png" alt="Ormoc Job Seek Logo" style="height: 60px; margin: 5px;">
+            <h2 style="font-family: sans-serif; color: #111;">Welcome to Ormoc Job Matching Platform</h2>
+        </div>
 
-  <div class="login-body-wrapper">
-    <div class="login-container">
-      <h2>Welcome to Ormoc Job Matching Platform</h2>
-      
-      <label for="user_role">I'm a/an</label>
-      <select id="user_role">
-        <option value="seeker">Job Seeker</option>
-        <option value="employer">Employer</option>
-      </select>
+        <form id="authForm" onsubmit="event.preventDefault();">
+            <div style="margin-bottom: 15px;">
+                <label style="display:block; font-weight:bold; margin-bottom:5px;">I'm a/an</label>
+                <select id="role" style="width:100%; padding:10px; border-radius:4px; border:1px solid #ccc;">
+                    <option value="Employer">Employer</option>
+                    <option value="Job Seeker">Job Seeker</option>
+                </select>
+            </div>
 
-      <hr> 
-      
-      <h3>Manual Login / Sign Up</h3>
-      <div>
-        <label>Name (Only required for Sign Up):</label><br>
-        <input type="text" id="manual_name" placeholder="John Doe"><br><br>
+            <hr style="border:0; border-top:1px solid #eee; margin:20px 0;">
+            <p style="font-size:12px; font-weight:bold; color:#555; text-transform:uppercase;">Manual Login / Sign Up</p>
 
-        <label>Email Address:</label><br>
-        <input type="email" id="manual_email" placeholder="example@gmail.com"><br><br>
+            <div style="margin-bottom: 15px;">
+                <label style="display:block; margin-bottom:5px;">Name (Only required for Sign Up):</label>
+                <input type="text" id="name" placeholder="Erwin Satinitigan" style="width:100%; padding:10px; border-radius:4px; border:1px solid #ccc;">
+            </div>
 
-        <label>Password:</label><br>
-        <input type="password" id="manual_password" placeholder="******"><br><br>
+            <div style="margin-bottom: 15px;">
+                <label style="display:block; margin-bottom:5px;">Email Address:</label>
+                <input type="email" id="email" placeholder="erwinjr.satinitigan@evsu.edu.ph" style="width:100%; padding:10px; border-radius:4px; border:1px solid #ccc; background-color:#e8f0fe;">
+            </div>
 
-        <button onclick="handleManualLogin()">Log In</button>
-        <button onclick="handleManualSignUp()">Sign Up</button>
-      </div>
+            <div style="margin-bottom: 20px;">
+                <label style="display:block; margin-bottom:5px;">Password:</label>
+                <input type="password" id="password" style="width:100%; padding:10px; border-radius:4px; border:1px solid #ccc;">
+            </div>
 
-      <hr>
+            <button type="button" id="btnLogIn" style="width:100%; padding:12px; background:#111; color:#fff; border:none; border-radius:4px; font-weight:bold; cursor:pointer; margin-bottom:10px;">Log In</button>
+            <button type="button" id="btnSignUp" style="width:100%; padding:12px; background:#fff; color:#111; border:1px solid #ccc; border-radius:4px; font-weight:bold; cursor:pointer;">Sign Up</button>
+        </form>
 
-      <h3>Or Use Single Sign-On</h3>
-      <div id="googleSignInButton"></div>
+        <hr style="border:0; border-top:1px solid #eee; margin:20px 0;">
+        <p style="font-size:12px; font-weight:bold; color:#555; text-transform:uppercase;">Or Use Single Sign-On</p>
+        
+        <div id="googleBtn" style="border:1px solid #ccc; padding:10px; display:flex; align-items:center; justify-content:center; border-radius:4px; cursor:pointer;">
+            <span style="font-size:14px; font-family:sans-serif;">Sign in with Google</span>
+        </div>
     </div>
-  </div>
-  
 
-  <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/auth.js"></script>
 </body>
 </html>
